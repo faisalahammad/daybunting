@@ -4,17 +4,25 @@
 
 A WordPress block theme for community groups that collect holiday and family traditions. The next holiday leads the homepage, and every post becomes a patch in a quilt, so your site looks finished before you add a single image.
 
-![Daybunting homepage with a large holiday title, a star patch and smaller quilt patches](.github/images/home.png)
+![Full Daybunting homepage with a large holiday title, quilt patches, latest posts and a year overview](.github/images/home.png)
 
 ## Pages
 
 | Post | Holiday |
 |---|---|
-| ![Single post with a quilt patch beside the title](.github/images/post.png) | ![Holiday page with a pinwheel patch](.github/images/holiday.png) |
+| ![Single post with a quilt patch beside the title and a recipe layout](.github/images/post.png) | ![Holiday page with a pinwheel patch and two posts](.github/images/holiday.png) |
+| **The year** | **Archive** |
+| ![Year page with twelve colored month patches](.github/images/year.png) | ![Archive with posts as colored patches](.github/images/archive.png) |
+| **Share yours** | **About** |
+| ![Share page with instructions and an email button](.github/images/share.png) | ![About page with three patches about the group](.github/images/about.png) |
+| **Search** | **Page not found** |
+| ![Search results with a search box in the header patch](.github/images/search.png) | ![Page not found with a search box and the latest posts](.github/images/not-found.png) |
 
-| Home on a phone | Post on a phone |
-|---|---|
-| ![Homepage on a phone](.github/images/phone-home.png) | ![Post on a phone](.github/images/phone-post.png) |
+## On a phone
+
+| Home | Post | The year | Archive |
+|---|---|---|---|
+| ![Homepage on a phone](.github/images/phone-home.png) | ![Post on a phone](.github/images/phone-post.png) | ![Year page on a phone](.github/images/phone-year.png) | ![Archive on a phone](.github/images/phone-archive.png) |
 
 ## Style variations
 
