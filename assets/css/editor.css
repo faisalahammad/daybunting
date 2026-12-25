@@ -1,0 +1,20 @@
+/* Styles that only the editor needs. */
+
+/* An empty featured image shows a quilt patch on the site, so show one here too. */
+.is-style-daybunting-cover .block-editor-media-placeholder {
+	min-height: 100%;
+	border: 0;
+	background: var(--daybunting-shape-a);
+	-webkit-mask: var(--daybunting-layer-a) center / 100% 100% no-repeat;
+	mask: var(--daybunting-layer-a) center / 100% 100% no-repeat;
+}
+
+.is-style-daybunting-cover {
+	min-height: 88px;
+	background: var(--daybunting-background);
+}
+
+/* The editor keeps a hidden copy of one post in the list, so "last and odd" is not reliable there. */
+.is-style-daybunting-patches.is-style-daybunting-patches > .wp-block-post:last-child:nth-child(odd) {
+	grid-column: auto;
+}

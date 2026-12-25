@@ -1,0 +1,504 @@
+/*
+Theme Name: Daybunting
+Author: Faisal Ahammad
+Author URI: https://faisalahammad.com
+Description: A block theme for community groups that collect holiday and family traditions. The next holiday leads the homepage, and every post becomes a patch in a colorful quilt, so the site looks finished before you add a single image. Built only with core blocks, patterns and block styles.
+Version: 1.0.0
+Requires at least: 6.9
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: daybunting
+Tags: holiday, blog, block-patterns, block-styles, custom-colors, custom-menu, editor-style, featured-images, full-site-editing, grid-layout, sticky-post, style-variations, threaded-comments, translation-ready, wide-blocks
+*/
+
+/* Base */
+
+body {
+	overflow-wrap: break-word;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
+a {
+	text-underline-offset: 0.15em;
+}
+
+a:hover {
+	text-decoration-thickness: 3px;
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.wp-block-button__link:focus-visible,
+.wp-element-button:focus-visible,
+.wp-block-read-more:focus-visible {
+	outline-color: var(--wp--preset--color--contrast);
+}
+
+/* Without this, WordPress adds a gap between the header, the content and the footer. */
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+iframe,
+video,
+object,
+embed {
+	max-width: 100%;
+}
+
+.wp-caption {
+	max-width: 100%;
+}
+
+.wp-caption img,
+.wp-block-post-content img {
+	max-width: 100%;
+	height: auto;
+}
+
+.wp-block-post-navigation-link {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.wp-block-table {
+	overflow-x: auto;
+}
+
+.wp-block-table :where(td, th) {
+	border-color: currentColor;
+}
+
+/* Tones: each holiday gets one, and everything inside a patch uses it. */
+
+:root,
+.daybunting-tone-1 {
+	--daybunting-background: var(--wp--preset--color--accent-1);
+	--daybunting-text: var(--wp--preset--color--ink);
+	--daybunting-shape-a: var(--wp--preset--color--ink);
+	--daybunting-shape-b: var(--wp--preset--color--accent-3);
+}
+
+.daybunting-tone-2 {
+	--daybunting-background: var(--wp--preset--color--accent-2);
+	--daybunting-text: var(--wp--preset--color--ink);
+	--daybunting-shape-a: var(--wp--preset--color--ink);
+	--daybunting-shape-b: var(--wp--preset--color--accent-4);
+}
+
+.daybunting-tone-3 {
+	--daybunting-background: var(--wp--preset--color--accent-4);
+	--daybunting-text: var(--wp--preset--color--ink);
+	--daybunting-shape-a: var(--wp--preset--color--accent-3);
+	--daybunting-shape-b: var(--wp--preset--color--ink);
+}
+
+.daybunting-tone-4 {
+	--daybunting-background: var(--wp--preset--color--contrast);
+	--daybunting-text: var(--wp--preset--color--base);
+	--daybunting-shape-a: var(--wp--preset--color--accent-1);
+	--daybunting-shape-b: var(--wp--preset--color--accent-2);
+}
+
+.daybunting-tone-5 {
+	--daybunting-background: var(--wp--preset--color--accent-3);
+	--daybunting-text: var(--wp--preset--color--ink);
+	--daybunting-shape-a: var(--wp--preset--color--ink);
+	--daybunting-shape-b: var(--wp--preset--color--accent-1);
+}
+
+/* Shapes: two one-color layers, so they follow the colors of every style variation. */
+
+:root,
+.daybunting-shape-1,
+.is-style-daybunting-star {
+	--daybunting-layer-a: url("assets/patches/star-a.svg");
+	--daybunting-layer-b: url("assets/patches/star-b.svg");
+}
+
+.daybunting-shape-2,
+.is-style-daybunting-geese {
+	--daybunting-layer-a: url("assets/patches/geese-a.svg");
+	--daybunting-layer-b: url("assets/patches/geese-b.svg");
+}
+
+.daybunting-shape-3,
+.is-style-daybunting-nine {
+	--daybunting-layer-a: url("assets/patches/nine-a.svg");
+	--daybunting-layer-b: url("assets/patches/nine-b.svg");
+}
+
+.daybunting-shape-4,
+.is-style-daybunting-pinwheel {
+	--daybunting-layer-a: url("assets/patches/pinwheel-a.svg");
+	--daybunting-layer-b: url("assets/patches/pinwheel-b.svg");
+}
+
+.daybunting-shape-5,
+.is-style-daybunting-diamond {
+	--daybunting-layer-a: url("assets/patches/diamond-a.svg");
+	--daybunting-layer-b: url("assets/patches/diamond-b.svg");
+}
+
+.daybunting-patch,
+.wp-block-spacer[class*="is-style-daybunting-"] {
+	position: relative;
+	isolation: isolate;
+	min-height: 100%;
+	background: var(--daybunting-background);
+}
+
+.daybunting-patch::before,
+.daybunting-patch::after,
+.wp-block-spacer[class*="is-style-daybunting-"]::before,
+.wp-block-spacer[class*="is-style-daybunting-"]::after {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	inset: 0;
+	background: var(--daybunting-shape-a);
+	-webkit-mask: var(--daybunting-layer-a) center / 100% 100% no-repeat;
+	mask: var(--daybunting-layer-a) center / 100% 100% no-repeat;
+}
+
+.daybunting-patch::after,
+.wp-block-spacer[class*="is-style-daybunting-"]::after {
+	z-index: 1;
+	background: var(--daybunting-shape-b);
+	-webkit-mask-image: var(--daybunting-layer-b);
+	mask-image: var(--daybunting-layer-b);
+}
+
+/* The spacer patches in the theme's patterns each have their own colors. */
+
+.is-style-daybunting-star {
+	--daybunting-background: var(--wp--preset--color--accent-1);
+	--daybunting-shape-a: var(--wp--preset--color--accent-3);
+	--daybunting-shape-b: var(--wp--preset--color--accent-2);
+}
+
+.is-style-daybunting-geese {
+	--daybunting-background: var(--wp--preset--color--base);
+	--daybunting-shape-a: var(--wp--preset--color--accent-3);
+	--daybunting-shape-b: var(--wp--preset--color--contrast);
+}
+
+.is-style-daybunting-pinwheel {
+	--daybunting-shape-a: var(--wp--preset--color--accent-3);
+	--daybunting-shape-b: var(--wp--preset--color--ink);
+}
+
+.is-style-daybunting-diamond {
+	--daybunting-background: var(--wp--preset--color--accent-1);
+	--daybunting-shape-a: var(--wp--preset--color--ink);
+	--daybunting-shape-b: var(--wp--preset--color--accent-2);
+}
+
+.is-style-daybunting-nine {
+	--daybunting-background: var(--wp--preset--color--accent-4);
+	--daybunting-shape-a: var(--wp--preset--color--accent-3);
+	--daybunting-shape-b: var(--wp--preset--color--ink);
+}
+
+/* Group: Stitched edge */
+
+.is-style-daybunting-stitched {
+	position: relative;
+}
+
+.is-style-daybunting-stitched::before {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	inset: 9px;
+	border: 2px dashed currentColor;
+	opacity: 0.4;
+	pointer-events: none;
+}
+
+.is-style-daybunting-stitched > * {
+	position: relative;
+}
+
+.is-style-daybunting-stitched h1:first-child {
+	margin-block-start: 0;
+}
+
+/* Group: Quilt */
+
+.is-style-daybunting-quilt.is-style-daybunting-quilt {
+	grid-auto-rows: minmax(240px, auto);
+}
+
+.is-style-daybunting-quilt > * {
+	min-width: 0;
+}
+
+.is-style-daybunting-quilt > .is-style-daybunting-cover {
+	grid-column: span 2;
+}
+
+/* Group: Patch in the holiday's color */
+
+.is-style-daybunting-tone {
+	position: relative;
+	background-color: var(--daybunting-background);
+	color: var(--daybunting-text);
+}
+
+.is-style-daybunting-tone::before {
+	content: "";
+	position: absolute;
+	inset: 9px;
+	border: 2px dashed currentColor;
+	opacity: 0.4;
+	pointer-events: none;
+}
+
+.is-style-daybunting-tone > * {
+	position: relative;
+}
+
+/* Featured image: Quilt patch */
+
+.wp-block-post-featured-image.is-style-daybunting-cover {
+	height: 100%;
+	margin: 0;
+}
+
+.is-style-daybunting-cover img {
+	width: 100%;
+	height: 100% !important;
+	object-fit: cover;
+}
+
+.is-style-daybunting-cover a {
+	height: 100%;
+}
+
+/* Post title: Giant */
+
+.is-style-daybunting-giant {
+	font-size: clamp(4.5rem, 2.6rem + 8.2vw, 11.5rem);
+	line-height: 0.84;
+	letter-spacing: -0.01em;
+	margin-block: 0 var(--wp--preset--spacing--40);
+}
+
+.daybunting-long-title .is-style-daybunting-giant {
+	font-size: clamp(3.25rem, 2.2rem + 4.4vw, 6.5rem);
+	line-height: 0.9;
+}
+
+/* Post Template: Patches */
+
+.is-style-daybunting-patches.is-style-daybunting-patches {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0;
+	max-width: none;
+}
+
+.is-style-daybunting-patches > .wp-block-post {
+	display: grid;
+	min-height: 240px;
+	margin: 0;
+}
+
+/* An odd last post fills its whole row. */
+.is-style-daybunting-patches > .wp-block-post:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
+.is-style-daybunting-pair.is-style-daybunting-pair {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	gap: 0;
+}
+
+.is-style-daybunting-pair.is-style-daybunting-pair > * {
+	margin: 0;
+	min-width: 0;
+}
+
+/* Every other row is turned around. */
+.is-style-daybunting-patches > .wp-block-post:nth-child(4n + 3) .is-style-daybunting-pair,
+.is-style-daybunting-patches > .wp-block-post:nth-child(4n + 4) .is-style-daybunting-pair {
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.is-style-daybunting-patches > .wp-block-post:nth-child(4n + 3) .is-style-daybunting-cover,
+.is-style-daybunting-patches > .wp-block-post:nth-child(4n + 4) .is-style-daybunting-cover {
+	order: 2;
+}
+
+.wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+
+.wp-block-read-more.is-style-daybunting-button {
+	display: inline-block;
+	padding: 0.8rem 1.5rem;
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.wp-block-read-more.is-style-daybunting-button:hover {
+	text-decoration: underline;
+}
+
+.wp-block-read-more.is-style-daybunting-button:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent-2);
+}
+
+/* Navigation */
+
+.wp-block-navigation :where(.wp-block-navigation-item__content) {
+	padding-block: 0.45rem;
+}
+
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close {
+	min-width: 44px;
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open {
+	padding: 1.25rem;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--title);
+	line-height: 1.1;
+}
+
+@media (min-width: 600px) {
+	.wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: none;
+	}
+
+	.wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__responsive-container-close {
+		display: none;
+	}
+}
+
+/* Forms */
+
+.wp-block-search__input,
+.wp-block-post-comments-form :where(input:not([type="submit"], [type="checkbox"]), textarea) {
+	border: 2px solid currentColor;
+	border-radius: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	padding: 0.7rem 0.9rem;
+}
+
+.wp-block-search__inside-wrapper {
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.wp-block-search__input {
+	min-width: 0;
+	flex: 1 1 12rem;
+}
+
+.wp-block-search .wp-block-search__button {
+	margin-inline-start: 0;
+}
+
+.wp-block-post-comments-form .comment-reply-title {
+	margin-block-end: 0.5rem;
+}
+
+/* Long and nested comments */
+
+.wp-block-comment-template ol {
+	padding-inline-start: clamp(0.5rem, 2.5vw, 2rem);
+}
+
+.wp-block-comment-template .wp-block-group,
+.wp-block-comment-content {
+	min-width: 0;
+}
+
+.wp-block-comment-content,
+.wp-block-post-content {
+	overflow-wrap: anywhere;
+}
+
+.wp-block-comment-template pre,
+.wp-block-post-content pre {
+	overflow-x: auto;
+	max-width: 100%;
+	overflow-wrap: normal;
+}
+
+/* Phones */
+
+@media (max-width: 781px) {
+	.is-style-daybunting-quilt.is-style-daybunting-quilt {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-rows: minmax(190px, auto);
+	}
+
+	.is-style-daybunting-quilt.is-style-daybunting-quilt > * {
+		grid-column: auto;
+		grid-row: auto;
+	}
+
+	.is-style-daybunting-quilt.is-style-daybunting-quilt > .daybunting-wide {
+		grid-column: 1 / -1;
+	}
+
+	.is-style-daybunting-quilt > .wp-block-spacer.daybunting-wide {
+		aspect-ratio: 2 / 1;
+		min-height: 0;
+		height: auto !important;
+	}
+
+	.is-style-daybunting-patches.is-style-daybunting-patches {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.is-style-daybunting-patches > .wp-block-post {
+		min-height: 0;
+	}
+
+	.is-style-daybunting-patches > .wp-block-post:nth-child(n) .is-style-daybunting-pair {
+		grid-template-columns: 88px minmax(0, 1fr);
+		background: var(--daybunting-background);
+	}
+
+	.is-style-daybunting-patches > .wp-block-post:nth-child(n) .is-style-daybunting-cover {
+		order: 0;
+	}
+
+	.is-style-daybunting-patches .daybunting-patch {
+		height: 88px;
+		min-height: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
