@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Denim",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"name": "Base",
+					"slug": "base",
+					"color": "#F4F7FB"
+				},
+				{
+					"name": "Contrast",
+					"slug": "contrast",
+					"color": "#17305C"
+				},
+				{
+					"name": "Ink",
+					"slug": "ink",
+					"color": "#12264A"
+				},
+				{
+					"name": "Sky",
+					"slug": "accent-1",
+					"color": "#A9C8EE"
+				},
+				{
+					"name": "Mustard",
+					"slug": "accent-2",
+					"color": "#F4C95D"
+				},
+				{
+					"name": "Tomato",
+					"slug": "accent-3",
+					"color": "#F0806F"
+				},
+				{
+					"name": "Fog",
+					"slug": "accent-4",
+					"color": "#D5DFEE"
+				}
+			]
+		}
+	}
+}
